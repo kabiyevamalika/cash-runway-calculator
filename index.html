@@ -131,6 +131,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
   <h3>How can I extend my runway?</h3>
   <p>Collect invoices faster, move large payments to later weeks, cut the subscriptions nobody uses, and raise prices on your most popular product. A weekly cash forecast shows which of these matters most for you.</p>
 </section>
+<section class="faq"><h2>More free business calculators</h2><p><a href="https://kabiyevamalika.github.io/break-even-calculator/">Break-Even Calculator</a>: how many units you must sell to cover your costs.</p><p><a href="https://kabiyevamalika.github.io/freelance-rate-calculator/">Freelance Rate Calculator</a>: the hourly and day rate you need to hit your income goal.</p><p><a href="https://kabiyevamalika.github.io/">All calculators</a></p></section>
 <footer>This calculator is for planning only and is not financial advice. All numbers stay in your browser.</footer>
 </main>
 
@@ -153,11 +154,13 @@ function monthName(offset){
   const d = new Date(y || now.getFullYear(), (m || now.getMonth()+1) - 1 + offset, 1);
   return d.toLocaleDateString(undefined,{month:"long",year:"numeric"});
 }
-function num(id){ const v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+function num(id, lo, hi){ let v = parseFloat($(id).value); if(!isFinite(v)) v = 0; if(lo !== undefined) v = Math.max(lo, v); if(hi !== undefined) v = Math.min(hi, v); return v; }
+const MAXM = 1e12;
 
 function calc(){
-  let cash = num("cash"), rev = num("rev"), exp = num("exp");
-  const g = num("grow")/100, eg = num("egrow")/100;
+  let cash = num("cash",-MAXM,MAXM), rev = num("rev",0,MAXM), exp = num("exp",0,MAXM);
+  const cash0 = cash, rev0 = rev, exp0 = exp;
+  const g = num("grow",-100,100)/100, eg = num("egrow",-100,100)/100;
   const series = [cash];
   let zeroAt = null, breakEven = null, low = cash;
   for(let i=1;i<=24;i++){
@@ -165,16 +168,21 @@ function calc(){
     if(breakEven === null && net >= 0) breakEven = i-1;
     const before = cash;
     cash += net;
-    if(zeroAt === null && cash < 0){ zeroAt = (i-1) + (before / (before - cash)); }
+    if(zeroAt === null && cash < 0){ zeroAt = before <= 0 ? 0 : (i-1) + (before / (before - cash)); }
     series.push(cash); low = Math.min(low, cash);
     rev *= 1+g; exp *= 1+eg;
   }
-  const burn = num("exp") - num("rev");
+  const burn = exp0 - rev0;
   const months = zeroAt === null ? null : zeroAt;
   const badge = $("badge");
-  if(months === null){
-    $("months").textContent = burn <= 0 ? "Profitable" : "24+ months";
-    $("zero").textContent = burn <= 0 ? "Revenue covers expenses, so cash keeps growing." : "Cash stays above zero for the next 24 months.";
+  if(cash0 < 0 || (cash0 === 0 && months !== null && months === 0)){
+    $("months").textContent = "0 months";
+    $("zero").textContent = cash0 < 0 ? "Your cash is already below zero." : "There is no cash left to cover this month's shortfall.";
+    badge.textContent = "Urgent: out of cash"; badge.className = "pill bad";
+  } else if(months === null){
+    const growing = burn <= 0 && series.every((v,i) => i === 0 || v >= series[i-1]);
+    $("months").textContent = growing ? "Profitable" : "24+ months";
+    $("zero").textContent = growing ? "Revenue covers expenses, so cash keeps growing." : "Cash stays above zero for the next 24 months.";
     badge.textContent = "Healthy"; badge.className = "pill ok";
   } else {
     $("months").textContent = months.toFixed(1) + " months";
@@ -183,7 +191,7 @@ function calc(){
     else if(months < 6){ badge.textContent = "Tight: 3 to 6 months"; badge.className = "pill warn"; }
     else { badge.textContent = "Comfortable: 6+ months"; badge.className = "pill ok"; }
   }
-  $("burn").textContent = burn > 0 ? fmt(burn) : "None, you add " + fmt(-burn);
+  $("burn").textContent = burn > 0 ? fmt(burn) : (burn === 0 ? fmt(0) + ", you break even" : "None, you add " + fmt(-burn));
   $("low").textContent = fmt(low);
   $("be").textContent = breakEven === null ? "Not within 24 months" : (breakEven === 0 ? "Already" : monthName(breakEven));
   $("c12").textContent = fmt(series[12]);
