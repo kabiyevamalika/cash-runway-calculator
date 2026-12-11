@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Runway Calculator: How Many Months Until Your Business Runs Out of Cash</title>
+<link rel="canonical" href="https://kabiyevamalika.github.io/cash-runway-calculator/">
+<meta name="description" content="Free cash runway calculator for small businesses, freelancers and startups. Enter your cash, monthly revenue and expenses to see how many months of runway you have and the month cash runs out.">
+<meta name="keywords" content="cash runway calculator, burn rate calculator, startup runway, small business cash flow, how long will my money last, months of runway">
+<meta property="og:title" content="Free Cash Runway Calculator">
+<meta property="og:description" content="See how many months of cash your business has left, in 10 seconds. No sign-up.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cash Runway Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that shows how many months of cash runway a business has from its cash balance, revenue and expenses."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is cash runway?","acceptedAnswer":{"@type":"Answer","text":"Cash runway is the number of months your business can keep operating before its cash reaches zero, if revenue and expenses stay on their current path."}},
+{"@type":"Question","name":"How do you calculate runway?","acceptedAnswer":{"@type":"Answer","text":"Divide your cash balance by your net monthly burn, which is monthly expenses minus monthly revenue. If revenue grows or expenses change, project month by month, as this calculator does."}},
+{"@type":"Question","name":"What is a healthy runway?","acceptedAnswer":{"@type":"Answer","text":"Many small businesses aim for at least 3 to 6 months of expenses in cash. Startups raising money usually aim for 12 to 18 months."}}]}
+</script>
+<style>
+:root{--navy:#1F2A44;--rust:#C4703F;--bg:#F6F1EA;--card:#fff;--muted:#5d6475;--line:#e3ddd3;--ok:#2e7d4f;--warn:#b7791f;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--navy);line-height:1.5}
+main{max-width:920px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:-.5px}
+.lead{color:var(--muted);margin:0 0 24px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+.hint{font-weight:400;color:var(--muted);font-size:12px}
+input,select{width:100%;padding:11px 12px;font-size:16px;border:1px solid #cfc8bc;border-radius:9px;background:#fffdf9;color:var(--navy)}
+input:focus,select:focus{outline:2px solid var(--rust);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{font-size:48px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.sub{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-top:10px}
+.ok{background:#e3f1e8;color:var(--ok)}.warn{background:#fbf0dc;color:var(--warn)}.bad{background:#f8e1df;color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:#faf7f2;border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:18px}
+canvas{width:100%;height:220px;margin-top:16px}
+.cta{margin-top:22px;background:var(--navy);color:#fff;border-radius:14px;padding:22px;display:none}
+.cta h2{margin:0 0 6px;font-size:20px}
+.cta p{margin:0 0 14px;color:#cfd5e3}
+.cta a{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;padding:11px 18px;border-radius:9px;font-weight:700}
+section.faq{margin-top:34px}
+section.faq h2{font-size:22px}
+section.faq h3{font-size:16px;margin:18px 0 4px}
+section.faq p{margin:0;color:#3d4457}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Cash Runway Calculator</h1>
+<p class="lead">How many months until your business runs out of cash? Enter four numbers and see the answer, the month cash hits zero, and a 24-month chart. Free, private, nothing leaves your browser.</p>
+
+<div class="grid">
+  <div class="card">
+    <label for="cash">Cash in the bank today</label>
+    <input id="cash" type="number" inputmode="decimal" value="25000" min="0">
+    <div class="row2">
+      <div>
+        <label for="rev">Monthly revenue <span class="hint">(cash received)</span></label>
+        <input id="rev" type="number" inputmode="decimal" value="6000" min="0">
+      </div>
+      <div>
+        <label for="exp">Monthly expenses</label>
+        <input id="exp" type="number" inputmode="decimal" value="9500" min="0">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="grow">Revenue growth per month <span class="hint">%</span></label>
+        <input id="grow" type="number" inputmode="decimal" value="3" step="0.5">
+      </div>
+      <div>
+        <label for="egrow">Expense growth per month <span class="hint">%</span></label>
+        <input id="egrow" type="number" inputmode="decimal" value="0" step="0.5">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="cur">Currency</label>
+        <select id="cur">
+          <option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option>
+          <option value="CAD">CAD $</option><option value="AUD">AUD $</option><option value="INR">INR ₹</option>
+          <option value="KZT">KZT ₸</option><option value="AED">AED</option>
+        </select>
+      </div>
+      <div>
+        <label for="start">Starting month</label>
+        <input id="start" type="month">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <div class="sub">Your cash runway</div>
+    <div class="big" id="months">-</div>
+    <div class="sub" id="zero">-</div>
+    <span class="pill" id="badge"></span>
+    <div class="stats">
+      <div class="stat"><span class="sub">Net burn this month</span><b id="burn">-</b></div>
+      <div class="stat"><span class="sub">Lowest cash in 24 months</span><b id="low">-</b></div>
+      <div class="stat"><span class="sub">Break-even month</span><b id="be">-</b></div>
+      <div class="stat"><span class="sub">Cash after 12 months</span><b id="c12">-</b></div>
+    </div>
+    <canvas id="chart" width="800" height="300" aria-label="Cash balance over 24 months"></canvas>
+  </div>
+</div>
+
+<div class="cta" id="cta">
+  <h2>Plan it week by week, not month by month</h2>
+  <p>Monthly runway hides the week payroll and rent land together. The 13-Week Cash Flow Forecast spreadsheet shows every week of the next quarter, flags the exact week cash gets tight, and works in Excel and Google Sheets.</p>
+  <a id="ctaLink" href="#" rel="noopener">Get the 13-week forecast template</a>
+</div>
+
+<section class="faq">
+  <h2>Cash runway, explained</h2>
+  <h3>What is cash runway?</h3>
+  <p>Cash runway is how many months your business can keep going before the bank balance reaches zero, if revenue and expenses follow their current path.</p>
+  <h3>How is runway calculated?</h3>
+  <p>The simple version is cash divided by net monthly burn (expenses minus revenue). This calculator goes further: it projects each month with your growth rates, so a business that is growing toward break-even gets a realistic answer instead of a straight-line guess.</p>
+  <h3>What is a good runway?</h3>
+  <p>Most small businesses aim to keep 3 to 6 months of expenses in cash. Venture-backed startups usually plan for 12 to 18 months, because raising money takes time.</p>
+  <h3>How can I extend my runway?</h3>
+  <p>Collect invoices faster, move large payments to later weeks, cut the subscriptions nobody uses, and raise prices on your most popular product. A weekly cash forecast shows which of these matters most for you.</p>
+</section>
+<footer>This calculator is for planning only and is not financial advice. All numbers stay in your browser.</footer>
+</main>
+
+<script>
+// Set this to the template's sales page once it is published. While it is "#", the offer box stays hidden.
+const PRODUCT_URL = "https://kabiyeva.gumroad.com/l/13-week-cash-flow-forecast";
+
+const $ = id => document.getElementById(id);
+const ids = ["cash","rev","exp","grow","egrow","cur","start"];
+const now = new Date();
+$("start").value = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0");
+
+function fmt(n){
+  const cur = $("cur").value;
+  try { return new Intl.NumberFormat(undefined,{style:"currency",currency:cur,maximumFractionDigits:0}).format(n); }
+  catch(e){ return Math.round(n).toLocaleString() + " " + cur; }
+}
+function monthName(offset){
+  const [y,m] = $("start").value.split("-").map(Number);
+  const d = new Date(y || now.getFullYear(), (m || now.getMonth()+1) - 1 + offset, 1);
+  return d.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+}
+function num(id){ const v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+
+function calc(){
+  let cash = num("cash"), rev = num("rev"), exp = num("exp");
+  const g = num("grow")/100, eg = num("egrow")/100;
+  const series = [cash];
+  let zeroAt = null, breakEven = null, low = cash;
+  for(let i=1;i<=24;i++){
+    const net = rev - exp;
+    if(breakEven === null && net >= 0) breakEven = i-1;
+    const before = cash;
+    cash += net;
+    if(zeroAt === null && cash < 0){ zeroAt = (i-1) + (before / (before - cash)); }
+    series.push(cash); low = Math.min(low, cash);
+    rev *= 1+g; exp *= 1+eg;
+  }
+  const burn = num("exp") - num("rev");
+  const months = zeroAt === null ? null : zeroAt;
+  const badge = $("badge");
+  if(months === null){
+    $("months").textContent = burn <= 0 ? "Profitable" : "24+ months";
+    $("zero").textContent = burn <= 0 ? "Revenue covers expenses, so cash keeps growing." : "Cash stays above zero for the next 24 months.";
+    badge.textContent = "Healthy"; badge.className = "pill ok";
+  } else {
+    $("months").textContent = months.toFixed(1) + " months";
+    $("zero").textContent = "Cash runs out around " + monthName(Math.floor(months)) + ".";
+    if(months < 3){ badge.textContent = "Urgent: under 3 months"; badge.className = "pill bad"; }
+    else if(months < 6){ badge.textContent = "Tight: 3 to 6 months"; badge.className = "pill warn"; }
+    else { badge.textContent = "Comfortable: 6+ months"; badge.className = "pill ok"; }
+  }
+  $("burn").textContent = burn > 0 ? fmt(burn) : "None, you add " + fmt(-burn);
+  $("low").textContent = fmt(low);
+  $("be").textContent = breakEven === null ? "Not within 24 months" : (breakEven === 0 ? "Already" : monthName(breakEven));
+  $("c12").textContent = fmt(series[12]);
+  draw(series);
+}
+
+function draw(s){
+  const c = $("chart"), ctx = c.getContext("2d");
+  const W = c.width, H = c.height, p = 34;
+  ctx.clearRect(0,0,W,H);
+  const max = Math.max(...s, 0), min = Math.min(...s, 0), span = (max - min) || 1;
+  const x = i => p + i*(W-2*p)/24, y = v => H - p - (v-min)*(H-2*p)/span;
+  ctx.strokeStyle = "#e3ddd3"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(p, y(0)); ctx.lineTo(W-p, y(0)); ctx.stroke();
+  ctx.fillStyle = "#5d6475"; ctx.font = "20px Arial";
+  ctx.fillText("0", 4, y(0)+6); ctx.fillText("Month 24", W-p-86, H-6); ctx.fillText("Now", p-10, H-6);
+  ctx.beginPath(); ctx.moveTo(x(0), y(s[0]));
+  s.forEach((v,i)=>ctx.lineTo(x(i), y(v)));
+  ctx.strokeStyle = "#1F2A44"; ctx.lineWidth = 4; ctx.stroke();
+  s.forEach((v,i)=>{ if(v<0){ ctx.fillStyle="#b3261e"; ctx.beginPath(); ctx.arc(x(i),y(v),4,0,7); ctx.fill(); } });
+}
+
+ids.forEach(id => $(id).addEventListener("input", calc));
+if(PRODUCT_URL && PRODUCT_URL !== "#"){ $("ctaLink").href = PRODUCT_URL; $("cta").style.display = "block"; }
+calc();
+</script>
+</body>
+</html>
