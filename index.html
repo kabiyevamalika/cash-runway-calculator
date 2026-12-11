@@ -52,7 +52,7 @@ section.faq h2{font-size:22px}
 section.faq h3{font-size:16px;margin:18px 0 4px}
 section.faq p{margin:0;color:#3d4457}
 footer{margin-top:40px;color:var(--muted);font-size:12px}
-</style>
+body.embed .faq,body.embed .tools,body.embed footer{display:none}.embedbox textarea{width:100%;box-sizing:border-box;font:13px ui-monospace,monospace;padding:8px;border:1px solid #ccc;border-radius:6px}</style>
 </head>
 <body>
 <main>
@@ -132,9 +132,12 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
   <p>Collect invoices faster, move large payments to later weeks, cut the subscriptions nobody uses, and raise prices on your most popular product. A weekly cash forecast shows which of these matters most for you.</p>
 </section>
 <section class="faq"><h2>More free business calculators</h2><p><a href="https://kabiyevamalika.github.io/break-even-calculator/">Break-Even Calculator</a>: how many units you must sell to cover your costs.</p><p><a href="https://kabiyevamalika.github.io/freelance-rate-calculator/">Freelance Rate Calculator</a>: the hourly and day rate you need to hit your income goal.</p><p><a href="https://kabiyevamalika.github.io/">All calculators</a></p></section>
+<section class="faq embedbox"><h2>Add this calculator to your website</h2><p>Free to use on any blog or website. Copy this code and paste it into your page:</p><textarea readonly rows="4" onclick="this.select()">&lt;iframe src=&quot;https://kabiyevamalika.github.io/cash-runway-calculator/?embed=1&quot; width=&quot;100%&quot; height=&quot;950&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot; title=&quot;Cash Runway Calculator&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://kabiyevamalika.github.io/cash-runway-calculator/&quot;&gt;Free cash runway calculator&lt;/a&gt; by kabiyevamalika.github.io&lt;/p&gt;</textarea></section>
 <footer>This calculator is for planning only and is not financial advice. All numbers stay in your browser.</footer>
 </main>
 
+<script>(function(){if(/[?&]embed=1/.test(location.search)){document.body.classList.add("embed");var a=document.querySelectorAll("a");for(var i=0;i<a.length;i++){a[i].target="_blank";a[i].rel="noopener"}}})();</script>
 <script>
 // Set this to the template's sales page once it is published. While it is "#", the offer box stays hidden.
 const PRODUCT_URL = "https://kabiyeva.gumroad.com/l/13-week-cash-flow-forecast";
